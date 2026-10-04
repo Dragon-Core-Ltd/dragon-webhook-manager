@@ -79,7 +79,7 @@ class Plugin {
 
 		$options = array( 'default_timeout', 'log_retention_days' );
 
-		// Copy each legacy value onto the new name, then remove the legacy copy —
+		// Copy each legacy value onto the new name, then remove the legacy copy -
 		// per option, so the delete only ever runs after a successful copy. (A
 		// single shared guard would delete on a deactivate/reactivate cycle, where
 		// activation re-stamps the new db_version before the copy could run.)
@@ -206,11 +206,7 @@ class Plugin {
 		$webhooks_table = $wpdb->prefix . 'dwm_webhooks';
 		$logs_table     = $wpdb->prefix . 'dwm_logs';
 
-		if ( ! function_exists( 'dbDelta' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		}
-
-		// Create webhooks table.
+		// Webhooks table.
 		$sql_webhooks = "CREATE TABLE {$webhooks_table} (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			name varchar(255) NOT NULL,
@@ -228,9 +224,8 @@ class Plugin {
 			KEY idx_active (is_active),
 			KEY idx_trigger_active (trigger_event, is_active)
 		) $charset_collate;";
-		dbDelta( $sql_webhooks );
 
-		// Create logs table.
+		// Logs table.
 		$sql_logs = "CREATE TABLE {$logs_table} (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			webhook_id bigint(20) unsigned NOT NULL,
@@ -250,6 +245,11 @@ class Plugin {
 			KEY idx_status (status),
 			KEY idx_created (created_at)
 		) $charset_collate;";
+
+		if ( ! function_exists( 'dbDelta' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		}
+		dbDelta( $sql_webhooks );
 		dbDelta( $sql_logs );
 
 		// dbDelta() reports what it attempted, not whether it worked; stamping

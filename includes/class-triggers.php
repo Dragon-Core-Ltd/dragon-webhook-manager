@@ -16,6 +16,13 @@ class Triggers {
 	private Logger $logger;
 
 	/**
+	 * IDs of comments already announced as approved in this request.
+	 *
+	 * @var array<int, bool>
+	 */
+	private array $approved_sent = array();
+
+	/**
 	 * Built-in triggers: event key => category code and WordPress hook.
 	 *
 	 * Holds codes only; labels are translated at read time. Additional
@@ -240,11 +247,16 @@ class Triggers {
 	 * Handle comment submitted
 	 */
 	public function handle_comment_submitted( int $comment_id, \WP_Comment $comment ): void {
-		if ( ! self::fires_for_comment_type( (string) $comment->comment_type, 'comment_submitted' ) ) {
-			return;
+		if ( self::fires_for_comment_type( (string) $comment->comment_type, 'comment_submitted' ) ) {
+			$this->dispatch( 'comment_submitted', array( 'comment' => $comment ) );
 		}
 
-		$this->dispatch( 'comment_submitted', array( 'comment' => $comment ) );
+		// A comment approved the moment it arrives (a moderator's own, or one
+		// from a previously approved author) never passes through a status
+		// transition, so its approval is announced here.
+		if ( '1' === (string) $comment->comment_approved ) {
+			$this->announce_approved( $comment );
+		}
 	}
 
 	/**
@@ -256,9 +268,24 @@ class Triggers {
 			return;
 		}
 
+		$this->announce_approved( $comment );
+	}
+
+	/**
+	 * Dispatch comment_approved for a comment, once per comment per request.
+	 *
+	 * @param \WP_Comment $comment Approved comment.
+	 */
+	private function announce_approved( \WP_Comment $comment ): void {
 		if ( ! self::fires_for_comment_type( (string) $comment->comment_type, 'comment_approved' ) ) {
 			return;
 		}
+
+		$comment_id = (int) $comment->comment_ID;
+		if ( isset( $this->approved_sent[ $comment_id ] ) ) {
+			return;
+		}
+		$this->approved_sent[ $comment_id ] = true;
 
 		$this->dispatch( 'comment_approved', array( 'comment' => $comment ) );
 	}

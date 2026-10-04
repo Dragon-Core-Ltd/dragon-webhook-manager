@@ -275,6 +275,21 @@ class Admin {
 	}
 
 	/**
+	 * A log row as JSON for the details button's data attribute.
+	 *
+	 * Tags, ampersands and quotes inside values are written as \uXXXX
+	 * escapes, so no character reference in the data (a "&quot;" in a comment,
+	 * a site title or a response body) is left for the browser to decode into
+	 * the JSON. Escape the result with esc_attr() as usual.
+	 *
+	 * @param array $log Log row from with_details().
+	 * @return string
+	 */
+	public static function log_attribute( array $log ): string {
+		return (string) wp_json_encode( $log, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+	}
+
+	/**
 	 * Stored request headers with the redaction marker shown in the site language.
 	 *
 	 * @param string $headers JSON-encoded header map as stored.

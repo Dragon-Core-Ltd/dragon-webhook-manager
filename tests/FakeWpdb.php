@@ -115,6 +115,14 @@ class FakeWpdb {
 		return null;
 	}
 
+	/**
+	 * Records the query and returns no rows.
+	 */
+	public function get_results( string $sql, $output = ARRAY_A ) {
+		$this->queries[] = self::decode( $sql );
+		return array();
+	}
+
 	public function get_row( string $sql, $output = ARRAY_A ) {
 		$p = self::decode( $sql );
 		if ( 'SELECT * FROM %i WHERE id = %d' === $p['q'] ) {

@@ -270,10 +270,50 @@ if ( ! function_exists( 'wp_send_json_error' ) ) {
 	}
 }
 
+if ( ! class_exists( 'Dragon_Test_Die' ) ) {
+	/**
+	 * Thrown where core ends the request with wp_die().
+	 */
+	class Dragon_Test_Die extends Exception {
+		public int $status;
+
+		public function __construct( string $message, int $status ) {
+			parent::__construct( $message );
+			$this->status = $status;
+		}
+	}
+}
+
+if ( ! function_exists( 'wp_verify_nonce' ) ) {
+	// As core for a current nonce: 1 when it was minted for $action, else false.
+	// The test nonce for an action is 'valid-' followed by the action.
+	function wp_verify_nonce( $nonce, $action = -1 ) {
+		return is_string( $nonce ) && '' !== $nonce && 'valid-' . $action === $nonce ? 1 : false;
+	}
+}
+
 if ( ! function_exists( 'check_ajax_referer' ) ) {
+	// As core: reads the nonce from $_REQUEST, announces the result, and ends
+	// the request with -1 and a 403 when it does not verify and $stop is set.
 	function check_ajax_referer( $action = -1, $query_arg = false, $stop = true ) {
-		unset( $action, $query_arg, $stop );
-		return 1;
+		$nonce = '';
+		if ( $query_arg && isset( $_REQUEST[ $query_arg ] ) ) {
+			$nonce = $_REQUEST[ $query_arg ];
+		} elseif ( isset( $_REQUEST['_ajax_nonce'] ) ) {
+			$nonce = $_REQUEST['_ajax_nonce'];
+		} elseif ( isset( $_REQUEST['_wpnonce'] ) ) {
+			$nonce = $_REQUEST['_wpnonce'];
+		}
+
+		$result = wp_verify_nonce( $nonce, $action );
+
+		do_action( 'check_ajax_referer', $action, $result );
+
+		if ( $stop && false === $result ) {
+			throw new Dragon_Test_Die( '-1', 403 );
+		}
+
+		return $result;
 	}
 }
 

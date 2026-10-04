@@ -354,7 +354,7 @@ class Webhook {
 			// Applied unconditionally within the add/remove window below: this
 			// deliver() makes exactly one synchronous request, so the only
 			// http_api_curl that fires is ours. (Matching on the URL argument
-			// is unreliable — WP may normalize it before re-dispatching the
+			// is unreliable - WP may normalize it before re-dispatching the
 			// back-compat action through the Requests hook.)
 			$pinner = static function ( $handle ) use ( $pin ) {
 				// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- CURLOPT_RESOLVE has no wp_remote_* equivalent; it pins the connection to the pre-validated IP to prevent DNS-rebinding SSRF.
@@ -500,7 +500,7 @@ class Webhook {
 	 *
 	 * Resolves the host to every IPv4 and IPv6 address and blocks the request
 	 * if any of them is a loopback, link-local (incl. cloud metadata), private,
-	 * or reserved address — a hostname is only as safe as its riskiest record.
+	 * or reserved address - a hostname is only as safe as its riskiest record.
 	 * An unresolvable host is blocked (fail closed). On success it returns a
 	 * CURLOPT_RESOLVE pin string ("host:port:ip") so the caller can force the
 	 * connection to the exact address that was validated, defeating DNS

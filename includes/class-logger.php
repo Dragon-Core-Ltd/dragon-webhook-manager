@@ -183,7 +183,7 @@ class Logger {
 					FROM %i l
 					LEFT JOIN %i w ON l.webhook_id = w.id
 					WHERE l.webhook_id = %d
-					ORDER BY l.created_at DESC
+					ORDER BY l.created_at DESC, l.id DESC
 					LIMIT %d OFFSET %d',
 					$this->table,
 					$webhooks_table,
@@ -200,7 +200,7 @@ class Logger {
 					'SELECT l.*, w.name as webhook_name
 					FROM %i l
 					LEFT JOIN %i w ON l.webhook_id = w.id
-					ORDER BY l.created_at DESC
+					ORDER BY l.created_at DESC, l.id DESC
 					LIMIT %d OFFSET %d',
 					$this->table,
 					$webhooks_table,

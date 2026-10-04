@@ -85,7 +85,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php if ( empty( $dragonwebhookmanager_logs ) ) : ?>
 				<tr>
 					<td colspan="7" class="dwm-empty-state">
-						<p><?php esc_html_e( 'No delivery logs yet. Deliveries are recorded here each time a webhook fires - use "Test Webhook" on a webhook to see one now.', 'dragon-webhook-manager' ); ?></p>
+						<p><?php esc_html_e( 'No delivery logs yet. A delivery is recorded here each time an active webhook fires for its event. A test send is not logged: its result is shown on the webhook form.', 'dragon-webhook-manager' ); ?></p>
 					</td>
 				</tr>
 			<?php else : ?>
@@ -146,7 +146,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<?php endif; ?>
 							<button type="button"
 								class="button button-small dwm-view-log-details"
-								data-log='<?php echo esc_attr( wp_json_encode( $dragonwebhookmanager_log ) ); ?>'
+								data-log='<?php echo esc_attr( \DragonWebhookManager\Admin::log_attribute( $dragonwebhookmanager_log ) ); ?>'
 								title="<?php esc_attr_e( 'View Details', 'dragon-webhook-manager' ); ?>"
 								aria-label="<?php esc_attr_e( 'View delivery details', 'dragon-webhook-manager' ); ?>">
 								<span class="dashicons dashicons-visibility"></span>

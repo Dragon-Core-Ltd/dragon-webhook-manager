@@ -24,8 +24,8 @@ class Payload {
 		$variables = $this->get_variables( $context, $trigger_event );
 
 		// Replace double-brace template placeholders. Values are JSON-escaped so
-		// that user-controlled content — a comment body or author name, which an
-		// anonymous visitor controls — cannot break out of its surrounding quotes
+		// that user-controlled content - a comment body or author name, which an
+		// anonymous visitor controls - cannot break out of its surrounding quotes
 		// and inject structure into the JSON payload delivered to the endpoint.
 		return preg_replace_callback(
 			'/\{\{(\w+)\}\}/',

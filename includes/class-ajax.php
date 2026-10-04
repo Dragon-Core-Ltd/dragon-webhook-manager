@@ -44,11 +44,13 @@ class Ajax {
 			'description'      => sanitize_textarea_field( wp_unslash( $_POST['description'] ?? '' ) ),
 			'trigger_event'    => sanitize_key( $_POST['trigger_event'] ?? '' ),
 			'url'              => esc_url_raw( wp_unslash( $_POST['url'] ?? '' ) ),
-			'method'           => Webhook::sanitize_method( wp_unslash( $_POST['method'] ?? 'POST' ) ),
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parse_headers_text() validates names as tokens and strips control characters from values; the text sanitizers would corrupt credentials.
-			'headers'          => Webhook::parse_headers_text( (string) wp_unslash( $_POST['headers'] ?? '' ) ),
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw JSON template; stored for machine use and escaped on output.
-			'payload_template' => wp_unslash( $_POST['payload_template'] ?? '' ),
+			'method'           => Webhook::sanitize_method( sanitize_text_field( wp_unslash( $_POST['method'] ?? 'POST' ) ) ),
+			// Header values are credentials and the template is raw JSON: both are
+			// read byte for byte. parse_headers_text() validates names as tokens
+			// and strips control characters from values; the template is stored
+			// for machine use and escaped on output.
+			'headers'          => Webhook::parse_headers_text( (string) filter_var( wp_unslash( $_POST['headers'] ?? '' ), FILTER_UNSAFE_RAW ) ),
+			'payload_template' => (string) filter_var( wp_unslash( $_POST['payload_template'] ?? '' ), FILTER_UNSAFE_RAW ),
 			'is_active'        => isset( $_POST['is_active'] ) ? 1 : 0,
 		);
 
@@ -67,6 +69,12 @@ class Ajax {
 		// Refuse internal addresses at save; delivery re-checks resolved DNS.
 		if ( (bool) apply_filters( 'dragonwebhookmanager_is_internal_url', Webhook::is_internal_literal( $normalized_url ), $normalized_url ) ) {
 			wp_send_json_error( array( 'message' => __( 'Requests to internal or private IP addresses are not allowed.', 'dragon-webhook-manager' ) ) );
+		}
+
+		// An edit of a webhook deleted in the meantime changes no row; say so
+		// rather than report a save and announce it to add-ons.
+		if ( $id && null === $this->webhook->get( $id ) ) {
+			wp_send_json_error( array( 'message' => __( 'Webhook not found. It may have been deleted.', 'dragon-webhook-manager' ) ) );
 		}
 
 		if ( $id ) {
@@ -195,7 +203,7 @@ class Ajax {
 			// normalize_url() returns null for a URL it refuses. Keep the raw input
 			// so a refused URL is reported as invalid rather than as missing: the
 			// user did supply one.
-			$raw_url        = trim( (string) wp_unslash( $_POST['url'] ?? '' ) );
+			$raw_url        = trim( (string) filter_var( wp_unslash( $_POST['url'] ?? '' ), FILTER_UNSAFE_RAW ) );
 			$normalized_url = Webhook::normalize_url( esc_url_raw( $raw_url ) );
 
 			if ( '' !== $raw_url && null === $normalized_url ) {
@@ -205,11 +213,10 @@ class Ajax {
 			$form = array(
 				'trigger_event'    => sanitize_key( $_POST['trigger_event'] ?? ( $saved['trigger_event'] ?? 'post_published' ) ),
 				'url'              => (string) $normalized_url,
-				'method'           => Webhook::sanitize_method( wp_unslash( $_POST['method'] ?? 'POST' ) ),
-				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parse_headers_text() validates names as tokens and strips control characters from values; the text sanitizers would corrupt credentials.
-				'headers'          => wp_json_encode( Webhook::parse_headers_text( (string) wp_unslash( $_POST['headers'] ?? '' ) ) ),
-				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw JSON template; stored for machine use and escaped on output.
-				'payload_template' => wp_unslash( $_POST['payload_template'] ?? '{}' ),
+				'method'           => Webhook::sanitize_method( sanitize_text_field( wp_unslash( $_POST['method'] ?? 'POST' ) ) ),
+				// Read byte for byte, as the save handler does.
+				'headers'          => wp_json_encode( Webhook::parse_headers_text( (string) filter_var( wp_unslash( $_POST['headers'] ?? '' ), FILTER_UNSAFE_RAW ) ) ),
+				'payload_template' => (string) filter_var( wp_unslash( $_POST['payload_template'] ?? '{}' ), FILTER_UNSAFE_RAW ),
 			);
 
 			$webhook = $saved

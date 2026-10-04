@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Dragon Webhook Manager 1.0.18\n"
+"Project-Id-Version: Dragon Webhook Manager 1.0.19\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dragon-webhook-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-02T16:05:57+00:00\n"
+"POT-Creation-Date: 2026-10-04T13:43:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: dragon-webhook-manager\n"
@@ -69,7 +69,7 @@ msgstr ""
 #. translators: %s: duration in milliseconds.
 #: admin/views/dashboard.php:67
 #: admin/views/logs.php:39
-#: includes/class-admin.php:308
+#: includes/class-admin.php:323
 msgid "%s ms"
 msgstr ""
 
@@ -173,8 +173,8 @@ msgid "Edit Webhook"
 msgstr ""
 
 #: admin/views/edit.php:38
-#: includes/class-triggers.php:382
-#: includes/class-triggers.php:410
+#: includes/class-triggers.php:409
+#: includes/class-triggers.php:437
 msgid "Other"
 msgstr ""
 
@@ -280,7 +280,7 @@ msgid "Successful"
 msgstr ""
 
 #: admin/views/logs.php:31
-#: includes/class-admin.php:322
+#: includes/class-admin.php:337
 msgid "Failed"
 msgstr ""
 
@@ -322,7 +322,7 @@ msgid "Time"
 msgstr ""
 
 #: admin/views/logs.php:88
-msgid "No delivery logs yet. Deliveries are recorded here each time a webhook fires - use \"Test Webhook\" on a webhook to see one now."
+msgid "No delivery logs yet. A delivery is recorded here each time an active webhook fires for its event. A test send is not logged: its result is shown on the webhook form."
 msgstr ""
 
 #: admin/views/logs.php:100
@@ -441,17 +441,17 @@ msgid "Are you sure you want to clear all logs?"
 msgstr ""
 
 #: includes/class-admin.php:119
-#: includes/class-ajax.php:102
+#: includes/class-ajax.php:110
 msgid "Webhook saved successfully."
 msgstr ""
 
 #: includes/class-admin.php:120
-#: includes/class-ajax.php:143
+#: includes/class-ajax.php:151
 msgid "Webhook deleted."
 msgstr ""
 
 #: includes/class-admin.php:121
-#: includes/class-ajax.php:172
+#: includes/class-ajax.php:180
 msgid "Webhook status updated."
 msgstr ""
 
@@ -460,7 +460,7 @@ msgid "Test webhook sent."
 msgstr ""
 
 #: includes/class-admin.php:123
-#: includes/class-ajax.php:349
+#: includes/class-ajax.php:356
 msgid "Logs cleared."
 msgstr ""
 
@@ -510,98 +510,102 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:306
 msgid "[redacted]"
 msgstr ""
 
-#: includes/class-admin.php:321
+#: includes/class-admin.php:336
 msgid "Success"
 msgstr ""
 
-#: includes/class-admin.php:323
+#: includes/class-admin.php:338
 msgid "Pending"
 msgstr ""
 
 #: includes/class-ajax.php:38
-#: includes/class-ajax.php:115
-#: includes/class-ajax.php:153
-#: includes/class-ajax.php:185
-#: includes/class-ajax.php:271
-#: includes/class-ajax.php:335
+#: includes/class-ajax.php:123
+#: includes/class-ajax.php:161
+#: includes/class-ajax.php:193
+#: includes/class-ajax.php:278
+#: includes/class-ajax.php:342
 msgid "Permission denied."
 msgstr ""
 
-#: includes/class-ajax.php:57
+#: includes/class-ajax.php:59
 msgid "Name, trigger, and URL are required."
 msgstr ""
 
-#: includes/class-ajax.php:63
+#: includes/class-ajax.php:65
 msgid "Invalid URL format."
 msgstr ""
 
-#: includes/class-ajax.php:69
+#: includes/class-ajax.php:71
 #: includes/class-webhook.php:333
 msgid "Requests to internal or private IP addresses are not allowed."
 msgstr ""
 
-#: includes/class-ajax.php:80
+#: includes/class-ajax.php:77
+msgid "Webhook not found. It may have been deleted."
+msgstr ""
+
+#: includes/class-ajax.php:88
 msgid "Failed to update webhook."
 msgstr ""
 
-#: includes/class-ajax.php:81
+#: includes/class-ajax.php:89
 msgid "Failed to create webhook."
 msgstr ""
 
-#: includes/class-ajax.php:121
-#: includes/class-ajax.php:159
+#: includes/class-ajax.php:129
+#: includes/class-ajax.php:167
 msgid "Invalid webhook ID."
 msgstr ""
 
-#: includes/class-ajax.php:130
+#: includes/class-ajax.php:138
 msgid "Failed to delete webhook."
 msgstr ""
 
-#: includes/class-ajax.php:165
+#: includes/class-ajax.php:173
 msgid "Failed to toggle webhook."
 msgstr ""
 
-#: includes/class-ajax.php:202
+#: includes/class-ajax.php:210
 msgid "That URL could not be used. Enter a full https:// address."
 msgstr ""
 
-#: includes/class-ajax.php:229
+#: includes/class-ajax.php:236
 msgid "URL is required."
 msgstr ""
 
-#: includes/class-ajax.php:244
+#: includes/class-ajax.php:251
 msgid "Test webhook sent successfully!"
 msgstr ""
 
-#: includes/class-ajax.php:254
+#: includes/class-ajax.php:261
 msgid "Webhook delivery failed."
 msgstr ""
 
-#: includes/class-ajax.php:279
+#: includes/class-ajax.php:286
 msgid "Log not found."
 msgstr ""
 
-#: includes/class-ajax.php:285
+#: includes/class-ajax.php:292
 msgid "Webhook not found."
 msgstr ""
 
-#: includes/class-ajax.php:291
+#: includes/class-ajax.php:298
 msgid "This log entry has no stored request, so it cannot be resent. Use Test on the webhook instead."
 msgstr ""
 
-#: includes/class-ajax.php:314
+#: includes/class-ajax.php:321
 msgid "Retry successful!"
 msgstr ""
 
-#: includes/class-ajax.php:321
+#: includes/class-ajax.php:328
 msgid "Retry failed."
 msgstr ""
 
-#: includes/class-ajax.php:339
+#: includes/class-ajax.php:346
 msgid "The logs could not be cleared. Check the database error log."
 msgstr ""
 
@@ -679,7 +683,7 @@ msgstr ""
 
 #: includes/class-payload.php:225
 #: includes/class-payload.php:316
-#: includes/class-triggers.php:77
+#: includes/class-triggers.php:84
 msgid "User"
 msgstr ""
 
@@ -704,7 +708,7 @@ msgid "User roles"
 msgstr ""
 
 #: includes/class-payload.php:232
-#: includes/class-triggers.php:78
+#: includes/class-triggers.php:85
 msgid "Comment"
 msgstr ""
 
@@ -787,35 +791,35 @@ msgstr ""
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/class-triggers.php:66
+#: includes/class-triggers.php:73
 msgid "Post Published"
 msgstr ""
 
-#: includes/class-triggers.php:67
+#: includes/class-triggers.php:74
 msgid "Post Updated"
 msgstr ""
 
-#: includes/class-triggers.php:68
+#: includes/class-triggers.php:75
 msgid "Post Trashed"
 msgstr ""
 
-#: includes/class-triggers.php:69
+#: includes/class-triggers.php:76
 msgid "User Registered"
 msgstr ""
 
-#: includes/class-triggers.php:70
+#: includes/class-triggers.php:77
 msgid "User Login"
 msgstr ""
 
-#: includes/class-triggers.php:71
+#: includes/class-triggers.php:78
 msgid "Comment Submitted"
 msgstr ""
 
-#: includes/class-triggers.php:72
+#: includes/class-triggers.php:79
 msgid "Comment Approved"
 msgstr ""
 
-#: includes/class-triggers.php:76
+#: includes/class-triggers.php:83
 msgid "Content"
 msgstr ""
 

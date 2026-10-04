@@ -31,13 +31,15 @@ final class AjaxHandlersTest extends TestCase {
 		$GLOBALS['dragonwebhookmanager_test_filters'] = array();
 		$GLOBALS['dragonwebhookmanager_test_actions'] = array();
 		$_POST                                        = array();
+		$_REQUEST                                     = array( 'nonce' => 'valid-dragonwebhookmanager_ajax_nonce' );
 
 		$this->webhook = new Recording_Webhook();
 		$this->ajax    = new Ajax( $this->webhook, new Logger(), new Payload() );
 	}
 
 	protected function tearDown(): void {
-		$_POST = array();
+		$_POST    = array();
+		$_REQUEST = array();
 	}
 
 	/**

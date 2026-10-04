@@ -4,7 +4,7 @@ Tags: webhooks, automation, notifications, api, integration
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.18
+Stable tag: 1.0.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,7 +90,7 @@ Any service that accepts HTTP POST/PUT/PATCH requests. Popular examples include 
 
 = How do I test a webhook? =
 
-When creating or editing a webhook, click the "Test Webhook" button. This sends a sample payload with test data to verify your configuration.
+When creating or editing a webhook, click the "Test Webhook" button. This sends a sample payload with test data to verify your configuration. The result is shown on the form; test sends are not added to the delivery logs.
 
 = Can I see what was sent? =
 
@@ -114,13 +114,21 @@ Post Published, Post Updated and Post Trashed fire for post types that can be vi
 
 = Which comments fire the comment triggers? =
 
-Comment Submitted and Comment Approved fire for ordinary comments and WooCommerce product reviews. Records other plugins store as comments, such as WooCommerce order notes or Action Scheduler logs, never fire them, and neither do pingbacks and trackbacks. To change which comment types fire them (for example to add `pingback`), use the `dragonwebhookmanager_comment_types` filter.
+Comment Submitted and Comment Approved fire for ordinary comments and WooCommerce product reviews. Comment Approved fires once per approval: when a moderator approves a comment (approving it again after unapproving it fires again), or straight away for a comment that is approved on arrival (an administrator's comment, or one from an author with a previously approved comment) or added already approved by code or an import. Records other plugins store as comments, such as WooCommerce order notes or Action Scheduler logs, never fire them, and neither do pingbacks and trackbacks. To change which comment types fire them (for example to add `pingback`), use the `dragonwebhookmanager_comment_types` filter.
 
 = Can I use this with WooCommerce? =
 
 The plugin works alongside WooCommerce but ships no WooCommerce-specific triggers of its own. Other plugins can register additional triggers through the `dragonwebhookmanager_triggers` filter; see the Pro Features section above for an add-on that does.
 
 == Changelog ==
+
+= 1.0.19 =
+* Fixed: Comment Approved now also fires for a comment that is approved the moment it is posted (an administrator's comment, or one from an author with a previously approved comment) or added already approved by code or an import. It fires once per approval.
+* Fixed: the delivery details of a log entry open again when the request or response holds text such as &quot; (for example a site title with a double quote).
+* Fixed: saving the edit form of a webhook that was deleted in the meantime now says so, instead of reporting a save that did not happen.
+* Fixed: delivery log pages list every entry exactly once when several deliveries share the same second.
+* Changed: the empty Delivery Logs screen no longer says a test send is logged; a test's result is shown on the webhook form.
+* Security: every admin request now reads its fields through WordPress's own sanitizers. Header values and payload templates are kept exactly as typed, and URLs are stored as before.
 
 = 1.0.18 =
 * Fixed: uninstall deletes data only when the opt-in is clearly on (1, true, yes or on), not for a value set to "false" or "no".
@@ -175,10 +183,10 @@ The plugin works alongside WooCommerce but ships no WooCommerce-specific trigger
 * Accessibility: icon buttons are screen-reader labelled.
 
 = 1.0.7 =
-* Data safety: uninstalling the plugin no longer deletes its data unless you explicitly opt in first — a reinstall now picks up exactly where you left off.
+* Data safety: uninstalling the plugin no longer deletes its data unless you explicitly opt in first - a reinstall now picks up exactly where you left off.
 
 = 1.0.6 =
-* New look: the Dragon design system arrives — a consistent Dragon Core header, cleaner tables, and unified status colours. Purely visual; no behaviour changes.
+* New look: the Dragon design system arrives - a consistent Dragon Core header, cleaner tables, and unified status colours. Purely visual; no behaviour changes.
 
 = 1.0.5 =
 * Fix: settings could be lost on a deactivate then reactivate update; the migration now carries each value before removing the old copy.
@@ -191,7 +199,7 @@ The plugin works alongside WooCommerce but ships no WooCommerce-specific trigger
 
 = 1.0.2 =
 * Security: pin each delivery to the IP address that passed the safety check, so a DNS change between the check and the request cannot redirect it to an internal host (DNS-rebinding).
-* Security: webhook deliveries no longer follow redirects — a redirect to an internal address would otherwise bypass the safety check. A redirecting endpoint is now reported clearly in the delivery log; point the webhook at the final URL instead.
+* Security: webhook deliveries no longer follow redirects - a redirect to an internal address would otherwise bypass the safety check. A redirecting endpoint is now reported clearly in the delivery log; point the webhook at the final URL instead.
 * Security: an unresolvable webhook host is now blocked rather than allowed through.
 
 = 1.0.1 =
@@ -216,13 +224,16 @@ Dragon Webhook Manager sends data from your WordPress site to external URLs that
 **Important:**
 * Data is only sent to webhook URLs that YOU configure
 * No data is sent to Dragon Core, and the plugin has no service of its own to send it to
-* Data goes only to the endpoints you configure — you choose every destination, and no webhook fires until you create one
+* Data goes only to the endpoints you configure - you choose every destination, and no webhook fires until you create one
 * You are responsible for reviewing the terms and privacy policy of any service you send data to, and for ensuring those transfers comply with applicable privacy laws (GDPR, CCPA, etc.)
 * Webhook delivery logs are stored locally in your WordPress database and automatically cleaned up after 7 days (configurable under Settings, 1 to 365 days)
 
 For more information, visit [Dragon Core](https://dragoncore.ltd/).
 
 == Upgrade Notice ==
+
+= 1.0.19 =
+Comment Approved fires for comments approved on arrival, log details open for every entry, and editing a deleted webhook is reported.
 
 = 1.0.18 =
 Uninstall deletes data only when the opt-in is clearly on.
